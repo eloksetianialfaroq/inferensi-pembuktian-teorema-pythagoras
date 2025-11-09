@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline Teorema Pythagoras</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        /* Garis timeline di tengah */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 6px;
+            background: linear-gradient(to bottom, #1a2a6c, #fdbb2d);
+            transform: translateX(-50%);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(253, 187, 45, 0.5);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Item di kiri */
+        .timeline-item.left {
+            justify-content: flex-start;
+            padding-right: 50%;
+        }
+
+        /* Item di kanan */
+        .timeline-item.right {
+            justify-content: flex-end;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Garis penghubung ke timeline */
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 30px;
+            height: 3px;
+            background: #fdbb2d;
+        }
+
+        /* Garis untuk item kiri */
+        .timeline-item.left .timeline-content::after {
+            right: -30px;
+        }
+
+        /* Garis untuk item kanan */
+        .timeline-item.right .timeline-content::after {
+            left: -30px;
+        }
+
+        /* Bulatan di timeline */
+        .timeline-marker {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            background: #1a2a6c;
+            border: 4px solid #fdbb2d;
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(253, 187, 45, 0.7);
+        }
+
+        .timeline-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-content:hover .timeline-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        h2 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+            border-bottom: 2px solid #fdbb2d;
+            padding-bottom: 8px;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .formula {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-left: 4px solid #fdbb2d;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border-radius: 15px;
+        }
+
+        /* Responsif untuk tablet */
+        @media (max-width: 900px) {
+            .timeline::before {
+                left: 40px;
+            }
+
+            .timeline-item {
+                justify-content: flex-start !important;
+                padding: 0 0 0 80px !important;
+            }
+
+            .timeline-marker {
+                left: 40px;
+            }
+
+            .timeline-content::after {
+                left: -30px !important;
+                right: auto !important;
+            }
+        }
+
+        /* Responsif untuk mobile */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                padding: 0 0 0 60px !important;
+            }
+
+            .timeline-marker {
+                left: 30px;
+                width: 20px;
+                height: 20px;
+            }
+
+            .timeline-content {
+                padding: 20px;
+            }
+
+            .timeline-icon {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            .formula {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ayo menyimpulkan!!</h1>
+            <p class="subtitle">Apa yang kamu tuliskan dalam kesimpulan, coba perhatikan langkah berikut.</p>
+        </header>
+
+        <div class="timeline">
+            <!-- Item 2 - Kanan -->
+            <div class="timeline-item right">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">📐</div>
+                    <h2>Pertama</h2>
+                    <p>Awali kalimat kesimpulan dengan kata "Jadi,...".</p>
+                </div>
+            </div>
+            <!-- Item 1 - Kiri -->
+            <div class="timeline-item left">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🎯</div>
+                    <h2>Kedua</h2>
+                    <p>Tuliskan kamu membuktikan teorema pythagoras melalui apa? </p>
+                    
+                </div>
+            </div>
+
+            <!-- Item 2 - Kanan -->
+            <div class="timeline-item right">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">📐</div>
+                    <h2>Ketiga</h2>
+                    <p>Tuliskan apa yang kamu dapatkan melalui hal tersebut.</p>
+                </div>
+            </div>
+
+            <!-- Item 3 - Kiri -->
+            <div class="timeline-item left">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-icon">🔢</div>
+                    <h2>Keempat</h2>
+                    <p>Jika hasilmu sama dengan konsep teorema pythagoras, artinya kamu berhasil membuktikan</p>
+                
+                </div>
+            </div>
+    </div>
+
+    <script>
+        // Animasi scroll untuk timeline items
+        document.addEventListener('DOMContentLoaded', function() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            timelineItems.forEach(item => {
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
